@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KLEHVER — Luxury Real Estate Consultancy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#121212',
+                        'charcoal-light': '#1a1a1a',
+                        'charcoal-mid': '#222222',
+                        gold: '#D4AF37',
+                        'gold-light': '#E8C84A',
+                        'gold-dark': '#B8962E',
+                        'gold-muted': 'rgba(212,175,55,0.15)',
+                        cream: '#FAF8F5',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-up': 'fadeUp 0.8s ease-out forwards',
+                        'fade-in': 'fadeIn 0.6s ease-out forwards',
+                        'slide-right': 'slideRight 0.4s cubic-bezier(0.16,1,0.3,1) forwards',
+                        'slide-left': 'slideLeft 0.4s cubic-bezier(0.16,1,0.3,1) forwards',
+                        'pulse-gold': 'pulseGold 2s ease-in-out infinite',
+                        'counter': 'counter 2s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideRight: {
+                            '0%': { transform: 'translateX(100%)' },
+                            '100%': { transform: 'translateX(0)' },
+                        },
+                        slideLeft: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(100%)' },
+                        },
+                        pulseGold: {
+                            '0%, 100%': { boxShadow: '0 0 0 0 rgba(212,175,55,0.5)' },
+                            '50%': { boxShadow: '0 0 0 10px rgba(212,175,55,0)' },
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        ::selection {
+            background: #D4AF37;
+            color: #121212;
+        }
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .glass-header.scrolled {
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .glass-header.scrolled .nav-link {
+            color: #121212;
+        }
+
+        .glass-header.scrolled .nav-link:hover {
+            color: #D4AF37;
+        }
+
+        .glass-header.scrolled .logo-text {
+            color: #121212;
+        }
+
+        .glass-header.scrolled .hamburger-line {
+            background: #121212;
+        }
+
+        .logo-img {
+            height: 48px;
+            width: auto;
+            object-fit: contain;
+            transition: height 0.3s ease;
+        }
+
+        @media (max-width: 1024px) {
+            .logo-img {
+                height: 40px;
+            }
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: #D4AF37;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #121212 0%, #1a1a1a 40%, #0d0d0d 100%);
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #D4AF37 0%, #E8C84A 50%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gold-border-glow {
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: inset 0 0 20px rgba(212, 175, 55, 0.03);
+        }
+
+        .service-card {
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.12);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        .service-card:hover .service-icon {
+            background: #D4AF37;
+            color: #121212;
+        }
+
+        .service-card:hover .service-arrow {
+            transform: translateX(4px);
+            opacity: 1;
+        }
+
+        .gallery-item img {
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-item .gallery-overlay {
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+
+        .masonry-grid {
+            columns: 3;
+            column-gap: 16px;
+        }
+
+        .masonry-grid .gallery-item {
+            break-inside: avoid;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .masonry-grid {
+                columns: 2;
+                column-gap: 10px;
+            }
+
+            .masonry-grid .gallery-item {
+                margin-bottom: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .masonry-grid {
+                columns: 1;
+            }
+        }
+
+        .drawer-overlay {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+
+        .drawer-link {
+            transform: translateX(40px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .drawer-open .drawer-link {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .drawer-open .drawer-link:nth-child(1) {
+            transition-delay: 0.15s;
+        }
+
+        .drawer-open .drawer-link:nth-child(2) {
+            transition-delay: 0.2s;
+        }
+
+        .drawer-open .drawer-link:nth-child(3) {
+            transition-delay: 0.25s;
+        }
+
+        .drawer-open .drawer-link:nth-child(4) {
+            transition-delay: 0.3s;
+        }
+
+        .drawer-open .drawer-link:nth-child(5) {
+            transition-delay: 0.35s;
+        }
+
+        .drawer-open .drawer-link:nth-child(6) {
+            transition-delay: 0.4s;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .reveal-delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        .floating-social {
+            transition: all 0.3s ease;
+        }
+
+        .floating-social:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #D4AF37 !important;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .stat-divider {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, transparent, rgba(212, 175, 55, 0.4), transparent);
+        }
+
+        .event-card {
+            transition: all 0.4s ease;
+        }
+
+        .event-card:hover {
+            border-color: rgba(212, 175, 55, 0.5);
+            transform: translateY(-4px);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem !important;
+                line-height: 1 !important;
+            }
+        }
+
+        .cta-form-success {
+            animation: fadeUp 0.5s ease-out forwards;
+        }
+
+        .dot-active {
+            background: #D4AF37 !important;
+            width: 24px !important;
+            border-radius: 6px !important;
+        }
+
+        /* Logo Slider Styles */
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(calc(-250px * 7));
+            }
+        }
+
+        .logo-slider {
+            overflow: hidden;
+            background: white;
+            padding: 50px 0;
+            border-top: 1px solid rgba(0, 0, 0, 0.03);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .logo-track {
+            display: flex;
+            width: calc(250px * 14);
+            animation: scroll 30s linear infinite;
+        }
+
+        .logo-slide {
+            width: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 40px;
+        }
+
+        .logo-slide img {
+            width: 100%;
+            height: auto;
+            filter: grayscale(100%);
+            opacity: 0.3;
+            transition: all 0.4s ease;
+        }
+
+        .logo-slide:hover img {
+            filter: grayscale(0%);
+            opacity: 0.8;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body class="font-sans text-charcoal bg-white overflow-x-hidden">
+
+    <!-- ========== HEADER ========== -->
+    <header id="mainHeader" class="glass-header fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-5 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center z-50">
+                    <img src="assets/Klehver-header-logo.webp" alt="KLEHVER" class="logo-img">
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="#about"
+                        class="nav-link text-white/80 text-sm font-medium tracking-wide uppercase transition-colors duration-300 hover:text-gold">About</a>
+                    <a href="#services"
+                        class="nav-link text-white/80 text-sm font-medium tracking-wide uppercase transition-colors duration-300 hover:text-gold">Services</a>
+                    <a href="#gallery"
+                        class="nav-link text-white/80 text-sm font-medium tracking-wide uppercase transition-colors duration-300 hover:text-gold">Portfolio</a>
+                    <a href="#testimonials"
+                        class="nav-link text-white/80 text-sm font-medium tracking-wide uppercase transition-colors duration-300 hover:text-gold">Testimonials</a>
+                    <a href="#events"
+                        class="nav-link text-white/80 text-sm font-medium tracking-wide uppercase transition-colors duration-300 hover:text-gold">Events</a>
+                </nav>
+
+                <!-- Desktop CTA -->
+                <a href="#contact"
+                    class="hidden lg:inline-flex items-center gap-2 bg-gold text-charcoal px-6 py-2.5 text-sm font-semibold uppercase tracking-wider hover:bg-gold-light transition-all duration-300 rounded-sm">
+                    Inquire Now
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+
+                <!-- Mobile Hamburger -->
+                <button id="menuToggle"
+                    class="lg:hidden z-50 w-10 h-10 flex flex-col items-center justify-center gap-1.5"
+                    aria-label="Menu">
+                    <span class="hamburger-line block w-6 h-0.5 bg-white transition-all duration-300 origin-center"
+                        id="hamLine1"></span>
+                    <span class="hamburger-line block w-6 h-0.5 bg-white transition-all duration-300"
+                        id="hamLine2"></span>
+                    <span
+                        class="hamburger-line block w-4 h-0.5 bg-white transition-all duration-300 origin-center ml-auto"
+                        id="hamLine3"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== MOBILE DRAWER ========== -->
+    <div id="drawerOverlay"
+        class="drawer-overlay fixed inset-0 z-40 opacity-0 pointer-events-none transition-opacity duration-400"></div>
+    <div id="mobileDrawer"
+        class="fixed top-0 right-0 bottom-0 w-[80%] max-w-sm bg-charcoal z-40 transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
+        <div class="flex flex-col justify-center h-full px-10">
+            <nav id="drawerNav" class="flex flex-col gap-1">
+                <a href="#about"
+                    class="drawer-link text-white/80 text-2xl font-serif py-3 border-b border-white/5 hover:text-gold transition-colors">About</a>
+                <a href="#services"
+                    class="drawer-link text-white/80 text-2xl font-serif py-3 border-b border-white/5 hover:text-gold transition-colors">Services</a>
+                <a href="#gallery"
+                    class="drawer-link text-white/80 text-2xl font-serif py-3 border-b border-white/5 hover:text-gold transition-colors">Portfolio</a>
+                <a href="#testimonials"
+                    class="drawer-link text-white/80 text-2xl font-serif py-3 border-b border-white/5 hover:text-gold transition-colors">Testimonials</a>
+                <a href="#events"
+                    class="drawer-link text-white/80 text-2xl font-serif py-3 border-b border-white/5 hover:text-gold transition-colors">Events</a>
+                <a href="#contact"
+                    class="drawer-link mt-6 inline-flex items-center justify-center gap-2 bg-gold text-charcoal px-8 py-4 text-sm font-semibold uppercase tracking-wider rounded-sm hover:bg-gold-light transition-colors">
+                    Inquire Now
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </nav>
+            <div class="mt-16 flex gap-4">
+                <a href="#" class="text-white/30 hover:text-gold transition-colors"><i data-lucide="instagram"
+                        class="w-5 h-5"></i></a>
+                <a href="#" class="text-white/30 hover:text-gold transition-colors"><i data-lucide="linkedin"
+                        class="w-5 h-5"></i></a>
+                <a href="#" class="text-white/30 hover:text-gold transition-colors"><i data-lucide="message-circle"
+                        class="w-5 h-5"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero-bg relative min-h-screen flex items-center overflow-hidden">
+        <!-- Background Image Overlay -->
+        <div class="absolute inset-0 opacity-[0.07]"
+            style="background-image: url('https://picsum.photos/seed/klehverdusk/1920/1080'); background-size: cover; background-position: center;">
+        </div>
+
+        <!-- Decorative Elements -->
+        <div class="absolute top-20 right-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-72 h-72 bg-gold/3 rounded-full blur-3xl"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-5 lg:px-8 w-full pt-24 pb-16">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <!-- Left Content -->
+                <div>
+                    <div class="inline-flex items-center gap-2 mb-6 opacity-0 animate-fade-up"
+                        style="animation-delay: 0.2s; animation-fill-mode: forwards;">
+                        <div class="w-8 h-px bg-gold"></div>
+                        <span class="text-gold text-xs font-semibold uppercase tracking-[0.2em]">Luxury Real Estate
+                            Consultancy</span>
+                    </div>
+
+                    <h1 class="hero-title font-serif text-white text-5xl md:text-6xl lg:text-7xl font-bold leading-[0.95] tracking-tight mb-6 opacity-0 animate-fade-up"
+                        style="animation-delay: 0.4s; animation-fill-mode: forwards;">
+                        Making Real Estate <span class="gold-gradient-text italic font-medium">Worth It</span>
+                    </h1>
+
+                    <p class="text-white/50 text-lg md:text-xl font-light leading-relaxed max-w-lg mb-10 opacity-0 animate-fade-up"
+                        style="animation-delay: 0.6s; animation-fill-mode: forwards;">
+                        Derived from "clever," we ensure intelligent research, refined aesthetics, and rewarding
+                        outcomes for builders, developers, and investors.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 opacity-0 animate-fade-up"
+                        style="animation-delay: 0.8s; animation-fill-mode: forwards;">
+                        <a href="#contact"
+                            class="inline-flex items-center justify-center gap-2 bg-gold text-charcoal px-8 py-4 text-sm font-semibold uppercase tracking-wider hover:bg-gold-light transition-all duration-300 rounded-sm group">
+                            For Builders
+                            <i data-lucide="arrow-up-right"
+                                class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                        </a>
+                        <a href="#contact"
+                            class="inline-flex items-center justify-center gap-2 border border-white/20 text-white px-8 py-4 text-sm font-semibold uppercase tracking-wider hover:border-gold hover:text-gold transition-all duration-300 rounded-sm group">
+                            For Investors
+                            <i data-lucide="arrow-up-right"
+                                class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Image -->
+                <div class="hidden lg:flex justify-center opacity-0 animate-fade-up"
+                    style="animation-delay: 0.6s; animation-fill-mode: forwards;">
+                    <div class="relative">
+                        <!-- Gold Frame -->
+                        <div class="absolute -inset-4 border border-gold/20 rounded-sm"></div>
+                        <div class="absolute -inset-8 border border-gold/10 rounded-sm" style="border: none;"></div>
+                        <!-- Corner accents -->
+                        <div class="absolute -top-1 -left-1 w-8 h-8 border-t-2 border-l-2 border-gold"></div>
+                        <div class="absolute -top-1 -right-1 w-8 h-8 border-t-2 border-r-2 border-gold"></div>
+                        <div class="absolute -bottom-1 -left-1 w-8 h-8 border-b-2 border-l-2 border-gold"></div>
+                        <div class="absolute -bottom-1 -right-1 w-8 h-8 border-b-2 border-r-2 border-gold"></div>
+                        <img src="assets/web-size_phone-1.webp" alt="Architectural detail"
+                            class="w-full max-w-md h-auto rounded-sm object-cover"
+                            style="filter: brightness(0.9) contrast(1.05);">
+                        <!-- Overlay badge -->
+                        <div
+                            class="absolute bottom-6 left-6 bg-charcoal/90 backdrop-blur-sm border border-gold/30 rounded-sm px-5 py-3">
+                            <p class="text-gold text-xs uppercase tracking-widest mb-0.5">Established</p>
+                            <p class="text-white font-serif text-2xl font-bold">2018</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-0 animate-fade-up"
+            style="animation-delay: 1.2s; animation-fill-mode: forwards;">
+            <span class="text-white/30 text-[10px] uppercase tracking-[0.2em]">Scroll</span>
+            <div class="w-px h-8 bg-gradient-to-b from-gold/50 to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- ========== STATS / TRUST BAR ========== -->
+    <section class="bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-5 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between py-8 md:py-10 gap-6 md:gap-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gold-muted flex items-center justify-center">
+                        <i data-lucide="building-2" class="w-5 h-5 text-gold"></i>
+                    </div>
+                    <div>
+                        <p class="font-serif text-3xl font-bold text-charcoal">29<span class="text-gold">+</span></p>
+                        <p class="text-xs text-gray-500 uppercase tracking-wider">Luxury Projects</p>
+                    </div>
+                </div>
+
+                <div class="stat-divider hidden md:block"></div>
+
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gold-muted flex items-center justify-center">
+                        <i data-lucide="globe" class="w-5 h-5 text-gold"></i>
+                    </div>
+                    <div>
+                        <p class="font-serif text-3xl font-bold text-charcoal">2<span class="text-gold">+</span></p>
+                        <p class="text-xs text-gray-500 uppercase tracking-wider">Countries Present</p>
+                    </div>
+                </div>
+
+                <div class="stat-divider hidden md:block"></div>
+
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gold-muted flex items-center justify-center">
+                        <i data-lucide="shield-check" class="w-5 h-5 text-gold"></i>
+                    </div>
+                    <div>
+                        <p class="text-charcoal font-serif text-xl font-bold leading-tight">RERA Registered</p>
+                        <p class="text-xs text-gray-500 uppercase tracking-wider">A02400004185</p>
+                    </div>
+                </div>
+
+                <div class="stat-divider hidden md:block"></div>
+
+                <div class="flex items-center gap-2 border border-gold/30 bg-gold-muted rounded-sm px-5 py-3">
+                    <i data-lucide="award" class="w-5 h-5 text-gold"></i>
+                    <span class="text-sm font-semibold text-charcoal uppercase tracking-wider">4+ Years of
+                        Expertise</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT SECTION ========== -->
+    <section id="about" class="bg-cream py-20 lg:py-32">
+        <div class="max-w-7xl mx-auto px-5 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <!-- Image -->
+                <div class="reveal">
+                    <div class="relative">
+                        <img src="assets/honer-homes-3.webp" alt="Modern boardroom"
+                            class="w-full h-auto rounded-sm object-cover" style="filter: brightness(0.95);">
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal/30 to-transparent rounded-sm"></div>
+                        <!-- Floating stat card -->
+                        <div
+                            class="absolute -bottom-6 -right-4 md:right-8 bg-white rounded-sm shadow-xl p-5 border border-gray-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center">
+                                    <i data-lucide="trending-up" class="w-6 h-6 text-gold"></i>
+                                </div>
+                                <div>
+                                    <p class="font-serif text-2xl font-bold text-charcoal">30+</p>
+                                    <p class="text-xs text-gray-500">Luxury Projects</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div>
+                    <div class="reveal">
+                        <div class="flex items-center gap-2 mb-4">
+                            <div class="w-8 h-px bg-gold"></div>
+                            <span class="text-gold text-xs font-semibold uppercase tracking-[0.2em]">About Us</span>
+                        </div>
+                        <h2 class="font-serif text-4xl md:text-5xl font-bold text-charcoal tracking-tight mb-6">
+                            The Klehver <span class="italic text-gold">Advantage</span>
+                        </h2>
+                    </div>
+
+                    <div class="reveal reveal-delay-1">
+                        <p class="text-gray-600 text-lg leading-relaxed mb-6">
+                            At Klehver, we don't just facilitate transactions — we architect wealth. Klehver is a
+                            strategic real estate advisory, curation, marketing, and sales firm specializing in luxury
+                            real estate.
+                        </p>
+                    </div>
+
+                    <div class="reveal reveal-delay-2">
+                        <p class="text-gray-500 leading-relaxed mb-8">
+                            Currently consulting on 30+ luxury projects across Hyderabad, Indore, and Dubai, our
+                            philosophy ensures intelligent research, refined aesthetics, and rewarding outcomes for
+                            builders and investors alike.
+                        </p>
+                    </div>
+
+                    <div class="reveal reveal-delay-3 grid grid-cols-2 gap-6 mb-8">
+                        <div class="flex items-start gap-3">
+                            <div
+                                class="w-6 h-6 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-gold"></i>
+                            </div>
+                            <span class="text-sm text-charcoal font-medium">Data-Driven Decisions</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div
+                                class="w-6 h-6 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-gold"></i>
+                            </div>
+                            <span class="text-sm text-charcoal font-medium">Pan-India Network</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div
+                                class="w-6 h-6 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-gold"></i>
+                            </div>
+                            <span class="text-sm text-charcoal font-medium">RERA Compliant</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div
+                                class="w-6 h-6 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-gold"></i>
+                            </div>
+                            <span class="text-sm text-charcoal font-medium">Confidential Advisory</span>
+                        </div>
+                    </div>
+
+                    <div class="reveal reveal-delay-4">
+                        <a href="#services"
+                            class="inline-flex items-center gap-2 text-gold text-sm font-semibold uppercase tracking-wider hover:gap-3 transition-all duration-300 group">
+                            Explore Our Services
+                            <i data-lucide="arrow-right"
+                                class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== LOGO SLIDER SECTION ========== -->
+    <div class="logo-slider reveal">
+        <div class="logo-track">
+            <!-- Slide 1-7 -->
+            <div class="logo-slide"><img src="assets/arada.webp" alt="Partner"></div>
+            <div class="logo-slide"><img src="assets/auro.jpg.webp" alt="Partner"></div>
+            <div class="logo-slide"><img src="assets/BINGHATTI.webp" alt="Partner"></div>
+            <div class="logo-slide"><img src="assets/BNW.webp" alt="Partner"></div>
+            <div class="logo-slide"><img src="assets/bridge-150x114-1.webp" alt="Partner"></div>
+            <div class="logo-slide"><img src="assets/brigade.jpg.webp" alt="Partner"></div>
+            <div class="logo-slide"><img src="assets/damac.webp" alt="Partner"></div>
+            <div class="logo-slide"><img src="assets/DSR.webp" alt="Partner"></div>
+            <div class="logo-slide"><img src="assets/eapl.webp" alt="Partner"></div>
+            <div class="logo-slide"><img src="assets/fairmount.webp" alt="Partner"></div>
+            <div class="logo-slide"><img src="assets/jain.webp" alt="Partner"></div>
+            <div class="logo-slide"><img src="assets/Lansum-.jpg.webp" alt="Partner"></div>
+            <div class="logo-slide"><img src="assets/meenakshi.webp" alt="Partner"></div>
+            <div class="logo-slide"><img src="assets/prestige.jpg.webp" alt="Partner"></div>
+            <div class="logo-slide"><img src="assets/rajapushpa.webp" alt="Partner"></div>
+            <div class="logo-slide"><img src="assets/ramky.webp" alt="Partner"></div>
+            <div class="logo-slide"><img src="assets/samana.webp" alt="Partner"></div>
+            <div class="logo-slide"><img src="assets/trilight.webp" alt="Partner"></div>
+
+        </div>
+    </div>
+
+    <!-- ========== SERVICES SECTION ========== -->
+    <section id="services" class="bg-white py-20 lg:py-32">
+        <div class="max-w-7xl mx-auto px-5 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <div class="flex items-center justify-center gap-2 mb-4">
+                    <div class="w-8 h-px bg-gold"></div>
+                    <span class="text-gold text-xs font-semibold uppercase tracking-[0.2em]">What We Do</span>
+                    <div class="w-8 h-px bg-gold"></div>
+                </div>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-charcoal tracking-tight mb-4">
+                    Tailored <span class="italic text-gold">Excellence</span>
+                </h2>
+                <p class="text-gray-500 text-lg">Comprehensive real estate solutions designed for those who accept
+                    nothing less than extraordinary.</p>
+            </div>
+
+            <!-- Cards Grid -->
+            <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Card 1 -->
+                <div
+                    class="service-card reveal reveal-delay-1 bg-white border border-gray-200 rounded-sm p-8 lg:p-10 cursor-pointer">
+                    <div
+                        class="service-icon w-14 h-14 rounded-sm bg-gold-muted flex items-center justify-center mb-6 transition-all duration-500">
+                        <i data-lucide="layout-grid" class="w-6 h-6 text-gold"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-charcoal mb-3">Strategic Property Advisory</h3>
+                    <p class="text-gray-500 leading-relaxed mb-6 text-[15px]">Data-driven scouting of high-growth
+                        regions, ROI forecasting, and market evaluation to ensure your investments perform at their
+                        peak.</p>
+                    <div class="flex items-center gap-2 text-gold text-sm font-semibold uppercase tracking-wider">
+                        Learn More
+                        <i data-lucide="arrow-right"
+                            class="w-4 h-4 service-arrow opacity-0 transition-all duration-300"></i>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div
+                    class="service-card reveal reveal-delay-2 bg-white border border-gray-200 rounded-sm p-8 lg:p-10 cursor-pointer">
+                    <div
+                        class="service-icon w-14 h-14 rounded-sm bg-gold-muted flex items-center justify-center mb-6 transition-all duration-500">
+                        <i data-lucide="gem" class="w-6 h-6 text-gold"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-charcoal mb-3">Curated Acquisition</h3>
+                    <p class="text-gray-500 leading-relaxed mb-6 text-[15px]">Gain exclusive access to off-market and
+                        pre-launch luxury opportunities across Hyderabad and Dubai's most elite and iconic properties.
+                    </p>
+                    <div class="flex items-center gap-2 text-gold text-sm font-semibold uppercase tracking-wider">
+                        Learn More
+                        <i data-lucide="arrow-right"
+                            class="w-4 h-4 service-arrow opacity-0 transition-all duration-300"></i>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div
+                    class="service-card reveal reveal-delay-3 bg-white border border-gray-200 rounded-sm p-8 lg:p-10 cursor-pointer">
+                    <div
+                        class="service-icon w-14 h-14 rounded-sm bg-gold-muted flex items-center justify-center mb-6 transition-all duration-500">
+                        <i data-lucide="line-chart" class="w-6 h-6 text-gold"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-charcoal mb-3">Revenue & Brand Strategy</h3>
+                    <p class="text-gray-500 leading-relaxed mb-6 text-[15px]">For builders, we provide project naming,
+                        visual identity, and revenue optimization strategies to enhance desirability and ROI through
+                        smart positioning.</p>
+                    <div class="flex items-center gap-2 text-gold text-sm font-semibold uppercase tracking-wider">
+                        Learn More
+                        <i data-lucide="arrow-right"
+                            class="w-4 h-4 service-arrow opacity-0 transition-all duration-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== GALLERY SECTION ========== -->
+    <section id="gallery" class="bg-charcoal py-20 lg:py-32">
+        <div class="max-w-7xl mx-auto px-5 lg:px-8">
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-12 reveal">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-px bg-gold"></div>
+                        <span class="text-gold text-xs font-semibold uppercase tracking-[0.2em]">Portfolio</span>
+                    </div>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-white tracking-tight">
+                        Featured <span class="italic text-gold">Properties</span>
+                    </h2>
+                </div>
+                <a href="#"
+                    class="mt-4 md:mt-0 inline-flex items-center gap-2 text-gold text-sm font-semibold uppercase tracking-wider hover:gap-3 transition-all duration-300 group">
+                    View All Projects
+                    <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                </a>
+            </div>
+
+            <!-- Masonry Grid -->
+            <div class="masonry-grid reveal reveal-delay-1">
+                <div class="gallery-item relative overflow-hidden rounded-sm cursor-pointer">
+                    <img src="assets/gallery-1.webp" alt="Luxury Tower" class="w-full block">
+                    <div
+                        class="gallery-overlay absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/20 to-transparent flex flex-col justify-end p-6">
+                        <span class="text-gold text-xs uppercase tracking-widest mb-1">Kokapet, Hyderabad</span>
+                        <h4 class="text-white font-serif text-xl font-semibold">Maharaja Kosmopolis</h4>
+                        <p class="text-white/60 text-sm mt-1">3 & 4 BHK Luxury Apartments</p>
+                    </div>
+                </div>
+                <div class="gallery-item relative overflow-hidden rounded-sm cursor-pointer">
+                    <img src="assets/gallery-2.webp" alt="Luxury Villa" class="w-full block">
+                    <div
+                        class="gallery-overlay absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/20 to-transparent flex flex-col justify-end p-6">
+                        <span class="text-gold text-xs uppercase tracking-widest mb-1">Abids, Hyderabad</span>
+                        <h4 class="text-white font-serif text-xl font-semibold">Meenakshi ELYSIA</h4>
+                        <p class="text-white/60 text-sm mt-1">4 BHK Residential Properties</p>
+                    </div>
+                </div>
+                <div class="gallery-item relative overflow-hidden rounded-sm cursor-pointer">
+                    <img src="assets/gallery-3.webp" alt="Luxury Apartment" class="w-full block">
+                    <div
+                        class="gallery-overlay absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/20 to-transparent flex flex-col justify-end p-6">
+                        <span class="text-gold text-xs uppercase tracking-widest mb-1">Khajaguda, Hyderabad</span>
+                        <h4 class="text-white font-serif text-xl font-semibold">Meenakshi ELAN</h4>
+                        <p class="text-white/60 text-sm mt-1">Ultra-luxury 3 & 4 BHK</p>
+                    </div>
+                </div>
+                <div class="gallery-item relative overflow-hidden rounded-sm cursor-pointer">
+                    <img src="assets/gallery-4.webp" alt="Penthouse" class="w-full block">
+                    <div
+                        class="gallery-overlay absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/20 to-transparent flex flex-col justify-end p-6">
+                        <span class="text-gold text-xs uppercase tracking-widest mb-1">Indore</span>
+                        <h4 class="text-white font-serif text-xl font-semibold">Park View Heights</h4>
+                        <p class="text-white/60 text-sm mt-1">Premium Residencies</p>
+                    </div>
+                </div>
+                <div class="gallery-item relative overflow-hidden rounded-sm cursor-pointer">
+                    <img src="assets/gallery-5.webp" alt="Commercial" class="w-full block">
+                    <div
+                        class="gallery-overlay absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/20 to-transparent flex flex-col justify-end p-6">
+                        <span class="text-gold text-xs uppercase tracking-widest mb-1">Dubai</span>
+                        <h4 class="text-white font-serif text-xl font-semibold">Marina Skyline</h4>
+                        <p class="text-white/60 text-sm mt-1">Iconic Waterfront Living</p>
+                    </div>
+                </div>
+                <div class="gallery-item relative overflow-hidden rounded-sm cursor-pointer">
+                    <img src="assets/gallery-6.webp" alt="Plotted Development" class="w-full block">
+                    <div
+                        class="gallery-overlay absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/20 to-transparent flex flex-col justify-end p-6">
+                        <span class="text-gold text-xs uppercase tracking-widest mb-1">Financial District, Hyd</span>
+                        <h4 class="text-white font-serif text-xl font-semibold">The Corporate Hub</h4>
+                        <p class="text-white/60 text-sm mt-1">Grade A Office Spaces</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ========== EVENTS / SUMMITS SECTION ========== -->
+    <section id="events" class="bg-white py-20 lg:py-32">
+        <div class="max-w-7xl mx-auto px-5 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <div class="flex items-center justify-center gap-2 mb-4">
+                    <div class="w-8 h-px bg-gold"></div>
+                    <span class="text-gold text-xs font-semibold uppercase tracking-[0.2em]">Upcoming</span>
+                    <div class="w-8 h-px bg-gold"></div>
+                </div>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-charcoal tracking-tight mb-4">
+                    Investment <span class="italic text-gold">Summits</span>
+                </h2>
+                <p class="text-gray-500 text-lg">Exclusive gatherings where builders, investors, and market leaders
+                    converge.</p>
+            </div>
+
+            <!-- Events Grid -->
+            <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Event 1 -->
+                <div
+                    class="event-card reveal reveal-delay-1 border border-gray-200 rounded-sm overflow-hidden bg-white">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="assets/upcomming-1.webp" alt="Summit"
+                            class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+                        <div
+                            class="absolute top-4 left-4 bg-charcoal/90 backdrop-blur-sm rounded-sm px-4 py-2 text-center">
+                            <p class="text-gold text-xs uppercase tracking-widest font-semibold">JUN</p>
+                            <p class="text-white font-serif text-2xl font-bold leading-none">12</p>
+                        </div>
+                    </div>
+                    <div class="p-6 lg:p-8">
+                        <div class="flex items-center gap-2 text-gold text-xs uppercase tracking-wider mb-3">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                            <span>ITC Kohenur, Hyderabad</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-charcoal mb-2">Luxury Real Estate Conclave 2025
+                        </h3>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-5">An exclusive gathering of visionary
+                            builders and HNIs to discuss the future of luxury living in Hyderabad.</p>
+                        <a href="#contact"
+                            class="inline-flex items-center gap-2 text-gold text-sm font-semibold uppercase tracking-wider hover:gap-3 transition-all duration-300">
+                            Reserve Seat
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Event 2 -->
+                <div
+                    class="event-card reveal reveal-delay-2 border border-gray-200 rounded-sm overflow-hidden bg-white">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="assets/upcomming-2.webp" alt="Summit"
+                            class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+                        <div
+                            class="absolute top-4 left-4 bg-charcoal/90 backdrop-blur-sm rounded-sm px-4 py-2 text-center">
+                            <p class="text-gold text-xs uppercase tracking-widest font-semibold">JUL</p>
+                            <p class="text-white font-serif text-2xl font-bold leading-none">25</p>
+                        </div>
+                        <div
+                            class="absolute top-4 right-4 bg-gold text-charcoal text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-sm">
+                            Waitlist</div>
+                    </div>
+                    <div class="p-6 lg:p-8">
+                        <div class="flex items-center gap-2 text-gold text-xs uppercase tracking-wider mb-3">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                            <span>Burj Al Arab, Dubai</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-charcoal mb-2">Dubai Investment Spotlight</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-5">Exploring high-yield residential and
+                            commercial opportunities in Dubai's most sought-after waterfront developments.</p>
+                        <a href="#contact"
+                            class="inline-flex items-center gap-2 text-gold text-sm font-semibold uppercase tracking-wider hover:gap-3 transition-all duration-300">
+                            Reserve Seat
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Event 3 -->
+                <div
+                    class="event-card reveal reveal-delay-3 border border-gray-200 rounded-sm overflow-hidden bg-white">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="assets/upcomming-3.webp" alt="Summit"
+                            class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+                        <div
+                            class="absolute top-4 left-4 bg-charcoal/90 backdrop-blur-sm rounded-sm px-4 py-2 text-center">
+                            <p class="text-gold text-xs uppercase tracking-widest font-semibold">AUG</p>
+                            <p class="text-white font-serif text-2xl font-bold leading-none">05</p>
+                        </div>
+                    </div>
+                    <div class="p-6 lg:p-8">
+                        <div class="flex items-center gap-2 text-gold text-xs uppercase tracking-wider mb-3">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                            <span>Sayaji Hotel, Indore</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-charcoal mb-2">Emerging Markets Forum</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-5">Deep-dive into the rising potential of
+                            tier-2 cities like Indore and the smart city investment landscape.</p>
+                        <a href="#contact"
+                            class="inline-flex items-center gap-2 text-gold text-sm font-semibold uppercase tracking-wider hover:gap-3 transition-all duration-300">
+                            Reserve Seat
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FINAL CTA SECTION ========== -->
+    <section id="contact" class="bg-charcoal relative py-20 lg:py-32 overflow-hidden">
+        <!-- Decorative -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-gold/3 rounded-full blur-3xl"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-5 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+                <!-- Left Content -->
+                <div class="reveal">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-px bg-gold"></div>
+                        <span class="text-gold text-xs font-semibold uppercase tracking-[0.2em]">Get Started</span>
+                    </div>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-white tracking-tight mb-6">
+                        Ready to Scale Your <span class="italic text-gold">Portfolio?</span>
+                    </h2>
+                    <p class="text-white/50 text-lg leading-relaxed mb-10">
+                        Whether you're a builder seeking channel excellence or an investor looking for premium
+                        opportunities, let's start a conversation that creates value.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5 text-gold"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-medium mb-0.5">Call Us</p>
+                                <p class="text-white/50 text-sm">+91 7799 007766</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5 text-gold"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-medium mb-0.5">Email</p>
+                                <p class="text-white/50 text-sm">vrklehver@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-gold"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-medium mb-0.5">Find Us</p>
+                                <p class="text-white/50 text-sm">Hyderabad & Dubai — Consultation by Appointment</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Form -->
+                <div class="reveal reveal-delay-2">
+                    <form id="contactForm" class="bg-charcoal-mid border border-white/10 rounded-sm p-8 lg:p-10">
+                        <div class="space-y-5">
+                            <div>
+                                <label
+                                    class="block text-white/60 text-xs uppercase tracking-wider mb-2 font-medium">Full
+                                    Name</label>
+                                <input type="text" name="name" required placeholder="Your full name"
+                                    class="w-full bg-charcoal border border-white/10 rounded-sm px-4 py-3.5 text-white placeholder-white/20 text-sm transition-all duration-300">
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label
+                                        class="block text-white/60 text-xs uppercase tracking-wider mb-2 font-medium">Phone</label>
+                                    <input type="tel" name="phone" required placeholder="+91"
+                                        class="w-full bg-charcoal border border-white/10 rounded-sm px-4 py-3.5 text-white placeholder-white/20 text-sm transition-all duration-300">
+                                </div>
+                                <div>
+                                    <label
+                                        class="block text-white/60 text-xs uppercase tracking-wider mb-2 font-medium">Email</label>
+                                    <input type="email" name="email" required placeholder="you@email.com"
+                                        class="w-full bg-charcoal border border-white/10 rounded-sm px-4 py-3.5 text-white placeholder-white/20 text-sm transition-all duration-300">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-white/60 text-xs uppercase tracking-wider mb-2 font-medium">I
+                                    am a</label>
+                                <select name="type" required
+                                    class="w-full bg-charcoal border border-white/10 rounded-sm px-4 py-3.5 text-white/60 text-sm transition-all duration-300 appearance-none cursor-pointer"
+                                    style="background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23D4AF37%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 12px center;">
+                                    <option value="" disabled selected>Select category</option>
+                                    <option value="builder">Builder / Developer</option>
+                                    <option value="investor">Investor / HNI</option>
+                                    <option value="broker">Channel Partner</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-white/60 text-xs uppercase tracking-wider mb-2 font-medium">Message</label>
+                                <textarea name="message" rows="4" placeholder="Tell us about your requirements..."
+                                    class="w-full bg-charcoal border border-white/10 rounded-sm px-4 py-3.5 text-white placeholder-white/20 text-sm transition-all duration-300 resize-none"></textarea>
+                            </div>
+                            <button type="submit" id="submitBtn"
+                                class="w-full bg-gold text-charcoal py-4 text-sm font-semibold uppercase tracking-wider rounded-sm hover:bg-gold-light transition-all duration-300 flex items-center justify-center gap-2">
+                                <span id="submitText">Submit Inquiry</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4" id="submitIcon"></i>
+                                <svg id="submitSpinner" class="hidden w-5 h-5 animate-spin" viewBox="0 0 24 24"
+                                    fill="none">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"
+                                        stroke-dasharray="60" stroke-linecap="round" />
+                                </svg>
+                            </button>
+                        </div>
+                        <!-- Success Message -->
+                        <div id="formSuccess"
+                            class="hidden cta-form-success mt-6 bg-gold/10 border border-gold/30 rounded-sm p-5 text-center">
+                            <i data-lucide="check-circle" class="w-8 h-8 text-gold mx-auto mb-2"></i>
+                            <p class="text-gold font-semibold">Thank you for your inquiry!</p>
+                            <p class="text-white/50 text-sm mt-1">Our team will reach out within 24 hours.</p>
+                        </div>
+                        <!-- Error Message -->
+                        <div id="formError"
+                            class="hidden mt-6 bg-red-500/10 border border-red-500/30 rounded-sm p-5 text-center">
+                            <p class="text-red-400 text-sm">Please fill in all required fields.</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-[#0a0a0a] border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-20">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-10 lg:gap-12">
+                <!-- Brand -->
+                <div class="col-span-2 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-5">
+                        <img src="assets/Klehver-footer-logo-1024x434.webp" alt="KLEHVER" class="logo-img">
+                        <!-- <div class="w-7 h-7 bg-gold rounded-sm flex items-center justify-center">
+                            <span class="font-serif text-charcoal font-bold text-xs">K</span>
+                        </div>
+                        <span class="text-white font-serif text-lg font-semibold tracking-wide">KLEHVER</span> -->
+                    </div>
+                    <p class="text-white/30 text-sm leading-relaxed mb-6">
+                        India's premier luxury real estate consultancy — bridging builders and investors with
+                        intelligence and integrity.
+                    </p>
+                    <!-- <div class="flex gap-3">
+                        <a href="#"
+                            class="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-white/30 hover:border-gold hover:text-gold transition-all duration-300">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#"
+                            class="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-white/30 hover:border-gold hover:text-gold transition-all duration-300">
+                            <i data-lucide="linkedin" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#"
+                            class="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-white/30 hover:border-gold hover:text-gold transition-all duration-300">
+                            <i data-lucide="twitter" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#"
+                            class="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-white/30 hover:border-gold hover:text-gold transition-all duration-300">
+                            <i data-lucide="youtube" class="w-4 h-4"></i>
+                        </a>
+                    </div> -->
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-5">Company</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#about"
+                                class="text-white/30 text-sm hover:text-gold transition-colors duration-300">About
+                                Us</a></li>
+                        <li><a href="#services"
+                                class="text-white/30 text-sm hover:text-gold transition-colors duration-300">Services</a>
+                        </li>
+                        <li><a href="#gallery"
+                                class="text-white/30 text-sm hover:text-gold transition-colors duration-300">Portfolio</a>
+                        </li>
+                        <li><a href="#testimonials"
+                                class="text-white/30 text-sm hover:text-gold transition-colors duration-300">Testimonials</a>
+                        </li>
+                        <li><a href="#"
+                                class="text-white/30 text-sm hover:text-gold transition-colors duration-300">Careers</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-5">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#"
+                                class="text-white/30 text-sm hover:text-gold transition-colors duration-300">Portfolio
+                                Management</a></li>
+                        <li><a href="#"
+                                class="text-white/30 text-sm hover:text-gold transition-colors duration-300">Strategic
+                                Curation</a></li>
+                        <li><a href="#"
+                                class="text-white/30 text-sm hover:text-gold transition-colors duration-300">Investment
+                                Advisory</a></li>
+                        <li><a href="#events"
+                                class="text-white/30 text-sm hover:text-gold transition-colors duration-300">Investment
+                                Summits</a></li>
+                        <li><a href="#"
+                                class="text-white/30 text-sm hover:text-gold transition-colors duration-300">Channel
+                                Sales</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-5">Contact</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-gold/50 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-white/30 text-sm">Hyderabad & Dubai — Global Headquarters</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="phone" class="w-4 h-4 text-gold/50 flex-shrink-0"></i>
+                            <a href="tel:+917799007766"
+                                class="text-white/30 text-sm hover:text-gold transition-colors">+91 7799 007766</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="mail" class="w-4 h-4 text-gold/50 flex-shrink-0"></i>
+                            <a href="mailto:vrklehver@gmail.com"
+                                class="text-white/30 text-sm hover:text-gold transition-colors">vrklehver@gmail.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="border-t border-white/5">
+            <div
+                class="max-w-7xl mx-auto px-5 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-white/20 text-xs">© 2025 KLEHVER Realty Pvt. Ltd. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <p class="text-white/20 text-xs hover:text-gold transition-colors">RERA Reg: A02400004185</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== FLOATING SOCIAL ICONS ========== -->
+    <!-- <div class="fixed bottom-6 right-6 z-40 flex flex-col gap-3">
+        <a href="https://wa.me/917799007766" target="_blank"
+            class="floating-social w-12 h-12 rounded-full bg-[#25D366] flex items-center justify-center text-white shadow-lg animate-pulse-gold"
+            style="--tw-animate-duration: 2.5s;" aria-label="WhatsApp">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+        </a>
+        <a href="#"
+            class="floating-social w-12 h-12 rounded-full bg-[#0A66C2] flex items-center justify-center text-white shadow-lg"
+            aria-label="LinkedIn">
+            <i data-lucide="linkedin" class="w-5 h-5"></i>
+        </a>
+        <a href="#"
+            class="floating-social w-12 h-12 rounded-full bg-gradient-to-br from-[#833AB4] via-[#E1306C] to-[#F77737] flex items-center justify-center text-white shadow-lg"
+            aria-label="Instagram">
+            <i data-lucide="instagram" class="w-5 h-5"></i>
+        </a>
+    </div> -->
+
+    <!-- ========== BACK TO TOP ========== -->
+    <button id="backToTop"
+        class="fixed bottom-6 left-6 z-40 w-12 h-12 rounded-full bg-charcoal border border-white/10 flex items-center justify-center text-white/40 hover:border-gold hover:text-gold transition-all duration-300 opacity-0 pointer-events-none"
+        aria-label="Back to top">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // ===== HEADER SCROLL EFFECT =====
+        const header = document.getElementById('mainHeader');
+        let lastScrollY = 0;
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            if (scrollY > 80) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            lastScrollY = scrollY;
+        });
+
+        // ===== MOBILE MENU =====
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const drawerOverlay = document.getElementById('drawerOverlay');
+        const drawerNav = document.getElementById('drawerNav');
+        const hamLine1 = document.getElementById('hamLine1');
+        const hamLine2 = document.getElementById('hamLine2');
+        const hamLine3 = document.getElementById('hamLine3');
+        let menuOpen = false;
+
+        function openMenu() {
+            menuOpen = true;
+            mobileDrawer.style.transform = 'translateX(0)';
+            drawerOverlay.style.opacity = '1';
+            drawerOverlay.style.pointerEvents = 'auto';
+            drawerNav.classList.add('drawer-open');
+            document.body.style.overflow = 'hidden';
+            hamLine1.style.transform = 'rotate(45deg) translateY(4px)';
+            hamLine2.style.opacity = '0';
+            hamLine3.style.transform = 'rotate(-45deg) translateY(-4px)';
+            hamLine3.style.width = '1.5rem';
+        }
+
+        function closeMenu() {
+            menuOpen = false;
+            mobileDrawer.style.transform = 'translateX(100%)';
+            drawerOverlay.style.opacity = '0';
+            drawerOverlay.style.pointerEvents = 'none';
+            drawerNav.classList.remove('drawer-open');
+            document.body.style.overflow = '';
+            hamLine1.style.transform = '';
+            hamLine2.style.opacity = '1';
+            hamLine3.style.transform = '';
+            hamLine3.style.width = '1rem';
+        }
+
+        menuToggle.addEventListener('click', () => {
+            menuOpen ? closeMenu() : openMenu();
+        });
+
+        drawerOverlay.addEventListener('click', closeMenu);
+
+        // Close on link click
+        drawerNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+
+
+        // ===== SCROLL REVEAL =====
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ===== CONTACT FORM =====
+        const contactForm = document.getElementById('contactForm');
+        const formSuccess = document.getElementById('formSuccess');
+        const formError = document.getElementById('formError');
+        const submitBtn = document.getElementById('submitBtn');
+        const submitText = document.getElementById('submitText');
+        const submitIcon = document.getElementById('submitIcon');
+        const submitSpinner = document.getElementById('submitSpinner');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formSuccess.classList.add('hidden');
+            formError.classList.add('hidden');
+
+            const formData = new FormData(contactForm);
+            const name = formData.get('name')?.trim();
+            const phone = formData.get('phone')?.trim();
+            const email = formData.get('email')?.trim();
+            const type = formData.get('type');
+
+            if (!name || !phone || !email || !type) {
+                formError.classList.remove('hidden');
+                return;
+            }
+
+            // Simulate submission
+            submitText.textContent = 'Sending...';
+            submitIcon.classList.add('hidden');
+            submitSpinner.classList.remove('hidden');
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = '0.7';
+
+            setTimeout(() => {
+                submitText.textContent = 'Submit Inquiry';
+                submitIcon.classList.remove('hidden');
+                submitSpinner.classList.add('hidden');
+                submitBtn.disabled = false;
+                submitBtn.style.opacity = '1';
+
+                contactForm.reset();
+                formSuccess.classList.remove('hidden');
+                lucide.createIcons();
+            }, 1800);
+        });
+
+        // ===== BACK TO TOP =====
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 600) {
+                backToTop.style.opacity = '1';
+                backToTop.style.pointerEvents = 'auto';
+            } else {
+                backToTop.style.opacity = '0';
+                backToTop.style.pointerEvents = 'none';
+            }
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ===== SMOOTH SCROLL FOR ANCHOR LINKS =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    const headerHeight = header.offsetHeight;
+                    const top = target.getBoundingClientRect().top + window.scrollY - headerHeight;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
