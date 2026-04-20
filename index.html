@@ -355,7 +355,7 @@
         .logo-slider {
             overflow: hidden;
             background: white;
-            padding: 50px 0;
+            padding: 15px 0;
             border-top: 1px solid rgba(0, 0, 0, 0.03);
             border-bottom: 1px solid rgba(0, 0, 0, 0.03);
         }
@@ -375,16 +375,15 @@
         }
 
         .logo-slide img {
-            width: 100%;
-            height: auto;
-            filter: grayscale(100%);
-            opacity: 0.3;
+            max-height: 85px;
+            width: auto;
+            object-fit: contain;
+            opacity: 0.9;
             transition: all 0.4s ease;
         }
 
-        .logo-slide:hover img {
-            filter: grayscale(0%);
-            opacity: 0.8;
+        .logo-slide img:hover {
+            opacity: 1;
             transform: scale(1.05);
         }
 
@@ -422,7 +421,7 @@
         }
 
         #text-color {
-            color: white !important;
+            color: #D4AF37 !important;
         }
 
         .footer-link {
@@ -610,7 +609,7 @@
                         <i data-lucide="building-2" class="w-5 h-5 text-gold"></i>
                     </div>
                     <div>
-                        <p class="font-serif text-3xl font-bold text-charcoal">29<span class="text-gold">+</span></p>
+                        <p class="font-serif text-3xl font-bold text-charcoal"><span class="counter" data-target="29">0</span><span class="text-gold">+</span></p>
                         <p class="text-xs text-gray-500 uppercase tracking-wider">Luxury Projects</p>
                     </div>
                 </div>
@@ -622,7 +621,7 @@
                         <i data-lucide="globe" class="w-5 h-5 text-gold"></i>
                     </div>
                     <div>
-                        <p class="font-serif text-3xl font-bold text-charcoal">2<span class="text-gold">+</span></p>
+                        <p class="font-serif text-3xl font-bold text-charcoal"><span class="counter" data-target="2">0</span><span class="text-gold">+</span></p>
                         <p class="text-xs text-gray-500 uppercase tracking-wider">Countries Present</p>
                     </div>
                 </div>
@@ -668,7 +667,7 @@
                                     <i data-lucide="trending-up" class="w-6 h-6 text-gold"></i>
                                 </div>
                                 <div>
-                                    <p class="font-serif text-2xl font-bold text-charcoal">30+</p>
+                                    <p class="font-serif text-2xl font-bold text-charcoal"><span class="counter" data-target="30">0</span><span class="text-gold">+</span></p>
                                     <p class="text-xs text-gray-500">Luxury Projects</p>
                                 </div>
                             </div>
@@ -796,7 +795,7 @@
             <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
                 <!-- Card 01 -->
                 <div class="service-card flex flex-col h-full reveal reveal-delay-1 bg-white border border-gray-100 rounded-sm p-8 lg:p-10 relative overflow-hidden">
-                    <span class="absolute top-4 right-6 text-5xl font-serif font-bold text-gray-50 opacity-[0.08]">01</span>
+                    <span class="absolute top-4 right-6 text-5xl font-serif font-bold text-gray-50 opacity-[0.2]">01</span>
                     <div class="service-icon w-14 h-14 rounded-sm bg-gold-muted flex items-center justify-center mb-6 transition-all duration-500">
                         <i data-lucide="target" class="w-6 h-6 text-gold"></i>
                     </div>
@@ -812,7 +811,7 @@
 
                 <!-- Card 02 -->
                 <div class="service-card flex flex-col h-full reveal reveal-delay-2 bg-white border border-gray-100 rounded-sm p-8 lg:p-10 relative overflow-hidden">
-                    <span class="absolute top-4 right-6 text-5xl font-serif font-bold text-gray-50 opacity-[0.08]">02</span>
+                    <span class="absolute top-4 right-6 text-5xl font-serif font-bold text-gray-50 opacity-[0.2]">02</span>
                     <div class="service-icon w-14 h-14 rounded-sm bg-gold-muted flex items-center justify-center mb-6 transition-all duration-500">
                         <i data-lucide="building-2" class="w-6 h-6 text-gold"></i>
                     </div>
@@ -828,7 +827,7 @@
 
                 <!-- Card 03 -->
                 <div class="service-card flex flex-col h-full reveal reveal-delay-3 bg-white border border-gray-100 rounded-sm p-8 lg:p-10 relative overflow-hidden">
-                    <span class="absolute top-4 right-6 text-5xl font-serif font-bold text-gray-50 opacity-[0.08]">03</span>
+                    <span class="absolute top-4 right-6 text-5xl font-serif font-bold text-gray-50 opacity-[0.2]">03</span>
                     <div class="service-icon w-14 h-14 rounded-sm bg-gold-muted flex items-center justify-center mb-6 transition-all duration-500">
                         <i data-lucide="trending-up" class="w-6 h-6 text-gold"></i>
                     </div>
@@ -844,7 +843,7 @@
 
                 <!-- Card 04 -->
                 <div class="service-card flex flex-col h-full reveal reveal-delay-1 bg-white border border-gray-100 rounded-sm p-8 lg:p-10 relative overflow-hidden">
-                    <span class="absolute top-4 right-6 text-5xl font-serif font-bold text-gray-50 opacity-[0.08]">04</span>
+                    <span class="absolute top-4 right-6 text-5xl font-serif font-bold text-gray-50 opacity-[0.2]">04</span>
                     <div class="service-icon w-14 h-14 rounded-sm bg-gold-muted flex items-center justify-center mb-6 transition-all duration-500">
                         <i data-lucide="file-text" class="w-6 h-6 text-gold"></i>
                     </div>
@@ -860,7 +859,7 @@
 
                 <!-- Card 05 -->
                 <div class="service-card flex flex-col h-full reveal reveal-delay-2 bg-white border border-gray-100 rounded-sm p-8 lg:p-10 relative overflow-hidden">
-                    <span class="absolute top-4 right-6 text-5xl font-serif font-bold text-gray-50 opacity-[0.08]">05</span>
+                    <span class="absolute top-4 right-6 text-5xl font-serif font-bold text-gray-50 opacity-[0.2]">05</span>
                     <div class="service-icon w-14 h-14 rounded-sm bg-gold-muted flex items-center justify-center mb-6 transition-all duration-500">
                         <i data-lucide="map-pin" class="w-6 h-6 text-gold"></i>
                     </div>
@@ -876,7 +875,7 @@
 
                 <!-- Card 06 -->
                 <div class="service-card flex flex-col h-full reveal reveal-delay-3 bg-white border border-gray-100 rounded-sm p-8 lg:p-10 relative overflow-hidden">
-                    <span class="absolute top-4 right-6 text-5xl font-serif font-bold text-gray-50 opacity-[0.08]">06</span>
+                    <span class="absolute top-4 right-6 text-5xl font-serif font-bold text-gray-50 opacity-[0.2]">06</span>
                     <div class="service-icon w-14 h-14 rounded-sm bg-gold-muted flex items-center justify-center mb-6 transition-all duration-500">
                         <i data-lucide="diamond" class="w-6 h-6 text-gold"></i>
                     </div>
@@ -1523,6 +1522,34 @@
                 }
             });
         });
+
+        // ===== STATS COUNTER ANIMATION =====
+        const counters = document.querySelectorAll('.counter');
+        const countSpeed = 200;
+
+        const startCounting = (el) => {
+            const target = +el.getAttribute('data-target');
+            const count = +el.innerText;
+            const inc = target / countSpeed;
+
+            if (count < target) {
+                el.innerText = Math.ceil(count + inc);
+                setTimeout(() => startCounting(el), 1);
+            } else {
+                el.innerText = target;
+            }
+        };
+
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    startCounting(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        counters.forEach(counter => counterObserver.observe(counter));
     </script>
 </body>
 
