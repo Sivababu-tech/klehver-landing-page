@@ -74,10 +74,11 @@
         }
 
         .glass-header {
-            background: rgba(255, 255, 255, 0.08);
+            background: white;
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            color: #041c4f !important;
         }
 
         .glass-header.scrolled {
@@ -137,7 +138,7 @@
         }
 
         .hero-bg {
-            background: linear-gradient(135deg, #121212 0%, #1a1a1a 40%, #0d0d0d 100%);
+            background: linear-gradient(135deg, #041c4f 0%, #041c4f 40%, #041c4f 100%);
         }
 
         .gold-gradient-text {
@@ -163,8 +164,14 @@
         }
 
         .service-card:hover .service-icon {
-            background: #D4AF37;
-            color: #121212;
+            background: #D4AF37 !important;
+        }
+
+        .service-card:hover .service-icon i,
+        .service-card:hover .service-icon svg {
+            color: #041c4f !important;
+            stroke: #041c4f !important;
+            /* Some icons use stroke */
         }
 
         .service-card:hover .service-arrow {
@@ -380,6 +387,51 @@
             opacity: 0.8;
             transform: scale(1.05);
         }
+
+        .bg-charcoal {
+            background-color: #faf8f5 !important;
+        }
+
+        .bg-charcoal-mid {
+            background-color: #041c4f !important;
+        }
+
+        /* Form Visibility Fixes */
+        #contactForm input,
+        #contactForm select,
+        #contactForm textarea {
+            color: #041c4f !important;
+            background-color: #faf8f5 !important;
+        }
+
+        /* Essential for dropdown option visibility */
+        #contactForm select option {
+            color: #041c4f !important;
+            background-color: white !important;
+        }
+
+        #contactForm input::placeholder,
+        #contactForm textarea::placeholder {
+            color: rgba(4, 28, 79, 0.5) !important;
+        }
+
+        #contactForm label {
+            color: white !important;
+            opacity: 0.9;
+            font-weight: 600;
+        }
+
+        #text-color {
+            color: white !important;
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.6) !important;
+        }
+
+        .footer-link:hover {
+            color: #D4AF37 !important;
+        }
     </style>
 </head>
 
@@ -397,15 +449,15 @@
                 <!-- Desktop Nav -->
                 <nav class="hidden lg:flex items-center gap-8">
                     <a href="#about"
-                        class="nav-link text-white/80 text-sm font-medium tracking-wide uppercase transition-colors duration-300 hover:text-gold">About</a>
+                        class="nav-link  text-sm font-medium tracking-wide uppercase transition-colors duration-300 hover:text-gold">About</a>
                     <a href="#services"
-                        class="nav-link text-white/80 text-sm font-medium tracking-wide uppercase transition-colors duration-300 hover:text-gold">Services</a>
+                        class="nav-link  text-sm font-medium tracking-wide uppercase transition-colors duration-300 hover:text-gold">Services</a>
                     <a href="#gallery"
-                        class="nav-link text-white/80 text-sm font-medium tracking-wide uppercase transition-colors duration-300 hover:text-gold">Portfolio</a>
+                        class="nav-link  text-sm font-medium tracking-wide uppercase transition-colors duration-300 hover:text-gold">Portfolio</a>
                     <a href="#testimonials"
-                        class="nav-link text-white/80 text-sm font-medium tracking-wide uppercase transition-colors duration-300 hover:text-gold">Testimonials</a>
+                        class="nav-link  text-sm font-medium tracking-wide uppercase transition-colors duration-300 hover:text-gold">Testimonials</a>
                     <a href="#events"
-                        class="nav-link text-white/80 text-sm font-medium tracking-wide uppercase transition-colors duration-300 hover:text-gold">Events</a>
+                        class="nav-link  text-sm font-medium tracking-wide uppercase transition-colors duration-300 hover:text-gold">Events</a>
                 </nav>
 
                 <!-- Desktop CTA -->
@@ -685,9 +737,10 @@
 
                     <div class="reveal reveal-delay-4">
                         <a href="#services"
-                            class="inline-flex items-center gap-2 text-gold text-sm font-semibold uppercase tracking-wider hover:gap-3 transition-all duration-300 group">
+                            class="inline-flex items-center gap-2 text-gold text-sm font-semibold uppercase tracking-wider hover:gap-3 transition-all duration-300 group"
+                            id="text-color">
                             Explore Our Services
-                            <i data-lucide="arrow-right"
+                            <i data-lucide=" arrow-right"
                                 class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
                         </a>
                     </div>
@@ -741,58 +794,100 @@
 
             <!-- Cards Grid -->
             <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
-                <!-- Card 1 -->
-                <div
-                    class="service-card reveal reveal-delay-1 bg-white border border-gray-200 rounded-sm p-8 lg:p-10 cursor-pointer">
-                    <div
-                        class="service-icon w-14 h-14 rounded-sm bg-gold-muted flex items-center justify-center mb-6 transition-all duration-500">
-                        <i data-lucide="layout-grid" class="w-6 h-6 text-gold"></i>
+                <!-- Card 01 -->
+                <div class="service-card flex flex-col h-full reveal reveal-delay-1 bg-white border border-gray-100 rounded-sm p-8 lg:p-10 relative overflow-hidden">
+                    <span class="absolute top-4 right-6 text-5xl font-serif font-bold text-gray-50 opacity-[0.08]">01</span>
+                    <div class="service-icon w-14 h-14 rounded-sm bg-gold-muted flex items-center justify-center mb-6 transition-all duration-500">
+                        <i data-lucide="target" class="w-6 h-6 text-gold"></i>
                     </div>
-                    <h3 class="font-serif text-2xl font-bold text-charcoal mb-3">Strategic Property Advisory</h3>
-                    <p class="text-gray-500 leading-relaxed mb-6 text-[15px]">Data-driven scouting of high-growth
-                        regions, ROI forecasting, and market evaluation to ensure your investments perform at their
-                        peak.</p>
-                    <div class="flex items-center gap-2 text-gold text-sm font-semibold uppercase tracking-wider">
-                        Learn More
-                        <i data-lucide="arrow-right"
-                            class="w-4 h-4 service-arrow opacity-0 transition-all duration-300"></i>
-                    </div>
+                    <h3 class="font-serif text-xl font-bold text-charcoal mb-4">Strategic Investment Advisory</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">KLEHVER provides tailored real estate investment strategies aligned with each client's financial objectives, risk appetite, and capital deployment horizon.</p>
+                    <ul class="space-y-2 mt-auto">
+                        <li class="flex items-start gap-2 text-xs text-gray-500"><span class="text-gold">•</span> Personalized portfolio structuring.</li>
+                        <li class="flex items-start gap-2 text-xs text-gray-500"><span class="text-gold">•</span> Market cycle analysis and entry-exit timing.</li>
+                        <li class="flex items-start gap-2 text-xs text-gray-500"><span class="text-gold">•</span> Asset class diversification.</li>
+                        <li class="flex items-start gap-2 text-xs text-gray-500"><span class="text-gold">•</span> Cross-market advisory (Hyderabad & Dubai).</li>
+                    </ul>
                 </div>
 
-                <!-- Card 2 -->
-                <div
-                    class="service-card reveal reveal-delay-2 bg-white border border-gray-200 rounded-sm p-8 lg:p-10 cursor-pointer">
-                    <div
-                        class="service-icon w-14 h-14 rounded-sm bg-gold-muted flex items-center justify-center mb-6 transition-all duration-500">
-                        <i data-lucide="gem" class="w-6 h-6 text-gold"></i>
+                <!-- Card 02 -->
+                <div class="service-card flex flex-col h-full reveal reveal-delay-2 bg-white border border-gray-100 rounded-sm p-8 lg:p-10 relative overflow-hidden">
+                    <span class="absolute top-4 right-6 text-5xl font-serif font-bold text-gray-50 opacity-[0.08]">02</span>
+                    <div class="service-icon w-14 h-14 rounded-sm bg-gold-muted flex items-center justify-center mb-6 transition-all duration-500">
+                        <i data-lucide="building-2" class="w-6 h-6 text-gold"></i>
                     </div>
-                    <h3 class="font-serif text-2xl font-bold text-charcoal mb-3">Curated Acquisition</h3>
-                    <p class="text-gray-500 leading-relaxed mb-6 text-[15px]">Gain exclusive access to off-market and
-                        pre-launch luxury opportunities across Hyderabad and Dubai's most elite and iconic properties.
-                    </p>
-                    <div class="flex items-center gap-2 text-gold text-sm font-semibold uppercase tracking-wider">
-                        Learn More
-                        <i data-lucide="arrow-right"
-                            class="w-4 h-4 service-arrow opacity-0 transition-all duration-300"></i>
-                    </div>
+                    <h3 class="font-serif text-xl font-bold text-charcoal mb-4">Curated Property Acquisition & Sales</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">We act as a trusted bridge between investors and reputed developers, offering access to high-potential, verified real estate assets.</p>
+                    <ul class="space-y-2 mt-auto">
+                        <li class="flex items-start gap-2 text-xs text-gray-500"><span class="text-gold">•</span> Pre-vetted premium and emerging projects.</li>
+                        <li class="flex items-start gap-2 text-xs text-gray-500"><span class="text-gold">•</span> Developer credibility assessment.</li>
+                        <li class="flex items-start gap-2 text-xs text-gray-500"><span class="text-gold">•</span> Exclusive inventory access.</li>
+                        <li class="flex items-start gap-2 text-xs text-gray-500"><span class="text-gold">•</span> Price negotiation and value unlocking.</li>
+                    </ul>
                 </div>
 
-                <!-- Card 3 -->
-                <div
-                    class="service-card reveal reveal-delay-3 bg-white border border-gray-200 rounded-sm p-8 lg:p-10 cursor-pointer">
-                    <div
-                        class="service-icon w-14 h-14 rounded-sm bg-gold-muted flex items-center justify-center mb-6 transition-all duration-500">
-                        <i data-lucide="line-chart" class="w-6 h-6 text-gold"></i>
+                <!-- Card 03 -->
+                <div class="service-card flex flex-col h-full reveal reveal-delay-3 bg-white border border-gray-100 rounded-sm p-8 lg:p-10 relative overflow-hidden">
+                    <span class="absolute top-4 right-6 text-5xl font-serif font-bold text-gray-50 opacity-[0.08]">03</span>
+                    <div class="service-icon w-14 h-14 rounded-sm bg-gold-muted flex items-center justify-center mb-6 transition-all duration-500">
+                        <i data-lucide="trending-up" class="w-6 h-6 text-gold"></i>
                     </div>
-                    <h3 class="font-serif text-2xl font-bold text-charcoal mb-3">Revenue & Brand Strategy</h3>
-                    <p class="text-gray-500 leading-relaxed mb-6 text-[15px]">For builders, we provide project naming,
-                        visual identity, and revenue optimization strategies to enhance desirability and ROI through
-                        smart positioning.</p>
-                    <div class="flex items-center gap-2 text-gold text-sm font-semibold uppercase tracking-wider">
-                        Learn More
-                        <i data-lucide="arrow-right"
-                            class="w-4 h-4 service-arrow opacity-0 transition-all duration-300"></i>
+                    <h3 class="font-serif text-xl font-bold text-charcoal mb-4">Rental Yield Optimization</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">KLEHVER enables clients to convert real estate into a consistent income-generating asset through data-driven planning.</p>
+                    <ul class="space-y-2 mt-auto">
+                        <li class="flex items-start gap-2 text-xs text-gray-500"><span class="text-gold">•</span> Rental demand analytics.</li>
+                        <li class="flex items-start gap-2 text-xs text-gray-500"><span class="text-gold">•</span> Tenant profiling and leasing support.</li>
+                        <li class="flex items-start gap-2 text-xs text-gray-500"><span class="text-gold">•</span> Yield benchmarking and projections.</li>
+                        <li class="flex items-start gap-2 text-xs text-gray-500"><span class="text-gold">•</span> Asset positioning for premium returns.</li>
+                    </ul>
+                </div>
+
+                <!-- Card 04 -->
+                <div class="service-card flex flex-col h-full reveal reveal-delay-1 bg-white border border-gray-100 rounded-sm p-8 lg:p-10 relative overflow-hidden">
+                    <span class="absolute top-4 right-6 text-5xl font-serif font-bold text-gray-50 opacity-[0.08]">04</span>
+                    <div class="service-icon w-14 h-14 rounded-sm bg-gold-muted flex items-center justify-center mb-6 transition-all duration-500">
+                        <i data-lucide="file-text" class="w-6 h-6 text-gold"></i>
                     </div>
+                    <h3 class="font-serif text-xl font-bold text-charcoal mb-4">End-to-End Transaction Management</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">From discovery to deal closure, KLEHVER ensures a seamless, transparent, and professionally managed transaction journey.</p>
+                    <ul class="space-y-2 mt-auto">
+                        <li class="flex items-start gap-2 text-xs text-gray-500"><span class="text-gold">•</span> Coordination with developers & stakeholders.</li>
+                        <li class="flex items-start gap-2 text-xs text-gray-500"><span class="text-gold">•</span> Documentation assistance.</li>
+                        <li class="flex items-start gap-2 text-xs text-gray-500"><span class="text-gold">•</span> Financial structuring & loan facilitation.</li>
+                        <li class="flex items-start gap-2 text-xs text-gray-500"><span class="text-gold">•</span> Negotiation and closure management.</li>
+                    </ul>
+                </div>
+
+                <!-- Card 05 -->
+                <div class="service-card flex flex-col h-full reveal reveal-delay-2 bg-white border border-gray-100 rounded-sm p-8 lg:p-10 relative overflow-hidden">
+                    <span class="absolute top-4 right-6 text-5xl font-serif font-bold text-gray-50 opacity-[0.08]">05</span>
+                    <div class="service-icon w-14 h-14 rounded-sm bg-gold-muted flex items-center justify-center mb-6 transition-all duration-500">
+                        <i data-lucide="map-pin" class="w-6 h-6 text-gold"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-charcoal mb-4">On-Ground Market Intelligence</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">KLEHVER'S strength lies in its real-time market insights and physical validation processes for every opportunity.</p>
+                    <ul class="space-y-2 mt-auto">
+                        <li class="flex items-start gap-2 text-xs text-gray-500"><span class="text-gold">•</span> Guided site visits and walkthroughs.</li>
+                        <li class="flex items-start gap-2 text-xs text-gray-500"><span class="text-gold">•</span> Micro-market analysis and growth mapping.</li>
+                        <li class="flex items-start gap-2 text-xs text-gray-500"><span class="text-gold">•</span> Infrastructure evaluation.</li>
+                        <li class="flex items-start gap-2 text-xs text-gray-500"><span class="text-gold">•</span> Developer track record assessment.</li>
+                    </ul>
+                </div>
+
+                <!-- Card 06 -->
+                <div class="service-card flex flex-col h-full reveal reveal-delay-3 bg-white border border-gray-100 rounded-sm p-8 lg:p-10 relative overflow-hidden">
+                    <span class="absolute top-4 right-6 text-5xl font-serif font-bold text-gray-50 opacity-[0.08]">06</span>
+                    <div class="service-icon w-14 h-14 rounded-sm bg-gold-muted flex items-center justify-center mb-6 transition-all duration-500">
+                        <i data-lucide="diamond" class="w-6 h-6 text-gold"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-charcoal mb-4">Customized Wealth Creation Plans</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">Every investor is unique. KLEHVER builds bespoke real estate strategies designed to meet specific financial goals.</p>
+                    <ul class="space-y-2 mt-auto">
+                        <li class="flex items-start gap-2 text-xs text-gray-500"><span class="text-gold">•</span> Budget-aligned investment planning.</li>
+                        <li class="flex items-start gap-2 text-xs text-gray-500"><span class="text-gold">•</span> Short-term vs long-term strategies.</li>
+                        <li class="flex items-start gap-2 text-xs text-gray-500"><span class="text-gold">•</span> Multi-investor group structuring.</li>
+                        <li class="flex items-start gap-2 text-xs text-gray-500"><span class="text-gold">•</span> Generational wealth planning.</li>
+                    </ul>
                 </div>
             </div>
         </div>
@@ -808,7 +903,7 @@
                         <div class="w-8 h-px bg-gold"></div>
                         <span class="text-gold text-xs font-semibold uppercase tracking-[0.2em]">Portfolio</span>
                     </div>
-                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-white tracking-tight">
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-[#041c4f] tracking-tight">
                         Featured <span class="italic text-gold">Properties</span>
                     </h2>
                 </div>
@@ -1004,10 +1099,10 @@
                         <div class="w-8 h-px bg-gold"></div>
                         <span class="text-gold text-xs font-semibold uppercase tracking-[0.2em]">Get Started</span>
                     </div>
-                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-white tracking-tight mb-6">
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-[#041c4f] tracking-tight mb-6">
                         Ready to Scale Your <span class="italic text-gold">Portfolio?</span>
                     </h2>
-                    <p class="text-white/50 text-lg leading-relaxed mb-10">
+                    <p class="text-[#041c4f]/80 text-lg leading-relaxed mb-10">
                         Whether you're a builder seeking channel excellence or an investor looking for premium
                         opportunities, let's start a conversation that creates value.
                     </p>
@@ -1019,8 +1114,8 @@
                                 <i data-lucide="phone" class="w-5 h-5 text-gold"></i>
                             </div>
                             <div>
-                                <p class="text-white font-medium mb-0.5">Call Us</p>
-                                <p class="text-white/50 text-sm">+91 7799 007766</p>
+                                <p class="text-[#041c4f] font-medium mb-0.5">Call Us</p>
+                                <p class="text-[#041c4f]/60 text-sm">+91 7799 007766</p>
                             </div>
                         </div>
                         <div class="flex items-start gap-4">
@@ -1029,8 +1124,8 @@
                                 <i data-lucide="mail" class="w-5 h-5 text-gold"></i>
                             </div>
                             <div>
-                                <p class="text-white font-medium mb-0.5">Email</p>
-                                <p class="text-white/50 text-sm">vrklehver@gmail.com</p>
+                                <p class="text-[#041c4f] font-medium mb-0.5">Email</p>
+                                <p class="text-[#041c4f]/60 text-sm">vrklehver@gmail.com</p>
                             </div>
                         </div>
                         <div class="flex items-start gap-4">
@@ -1039,8 +1134,8 @@
                                 <i data-lucide="map-pin" class="w-5 h-5 text-gold"></i>
                             </div>
                             <div>
-                                <p class="text-white font-medium mb-0.5">Find Us</p>
-                                <p class="text-white/50 text-sm">Hyderabad & Dubai — Consultation by Appointment</p>
+                                <p class="text-[#041c4f] font-medium mb-0.5">Find Us</p>
+                                <p class="text-[#041c4f]/60 text-sm">Hyderabad & Dubai — Consultation by Appointment</p>
                             </div>
                         </div>
                     </div>
@@ -1075,8 +1170,8 @@
                                 <label class="block text-white/60 text-xs uppercase tracking-wider mb-2 font-medium">I
                                     am a</label>
                                 <select name="type" required
-                                    class="w-full bg-charcoal border border-white/10 rounded-sm px-4 py-3.5 text-white/60 text-sm transition-all duration-300 appearance-none cursor-pointer"
-                                    style="background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23D4AF37%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 12px center;">
+                                    class="w-full bg-charcoal border border-white/10 rounded-sm px-4 py-3.5 text-[#041c4f] text-sm transition-all duration-300 appearance-none cursor-pointer"
+                                    style="background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23041c4f%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 12px center;">
                                     <option value="" disabled selected>Select category</option>
                                     <option value="builder">Builder / Developer</option>
                                     <option value="investor">Investor / HNI</option>
@@ -1111,7 +1206,7 @@
                         <!-- Error Message -->
                         <div id="formError"
                             class="hidden mt-6 bg-red-500/10 border border-red-500/30 rounded-sm p-5 text-center">
-                            <p class="text-red-400 text-sm">Please fill in all required fields.</p>
+                            <p class="text-white text-sm font-medium"></p>
                         </div>
                     </form>
                 </div>
@@ -1120,7 +1215,7 @@
     </section>
 
     <!-- ========== FOOTER ========== -->
-    <footer class="bg-[#0a0a0a] border-t border-white/5">
+    <footer class="bg-[#041c4f] border-t border-white/5">
         <div class="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-20">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-10 lg:gap-12">
                 <!-- Brand -->
@@ -1132,7 +1227,7 @@
                         </div>
                         <span class="text-white font-serif text-lg font-semibold tracking-wide">KLEHVER</span> -->
                     </div>
-                    <p class="text-white/30 text-sm leading-relaxed mb-6">
+                    <p class="text-white/60 text-sm leading-relaxed mb-6">
                         India's premier luxury real estate consultancy — bridging builders and investors with
                         intelligence and integrity.
                     </p>
@@ -1158,22 +1253,19 @@
 
                 <!-- Quick Links -->
                 <div>
-                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-5">Company</h4>
+                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-5" id="text-color">Company
+                    </h4>
                     <ul class="space-y-3">
-                        <li><a href="#about"
-                                class="text-white/30 text-sm hover:text-gold transition-colors duration-300">About
+                        <li><a href="#about" class="footer-link text-sm transition-colors duration-300">About
                                 Us</a></li>
-                        <li><a href="#services"
-                                class="text-white/30 text-sm hover:text-gold transition-colors duration-300">Services</a>
+                        <li><a href="#services" class="footer-link text-sm transition-colors duration-300">Services</a>
                         </li>
-                        <li><a href="#gallery"
-                                class="text-white/30 text-sm hover:text-gold transition-colors duration-300">Portfolio</a>
+                        <li><a href="#gallery" class="footer-link text-sm transition-colors duration-300">Portfolio</a>
                         </li>
                         <li><a href="#testimonials"
-                                class="text-white/30 text-sm hover:text-gold transition-colors duration-300">Testimonials</a>
+                                class="footer-link text-sm transition-colors duration-300">Testimonials</a>
                         </li>
-                        <li><a href="#"
-                                class="text-white/30 text-sm hover:text-gold transition-colors duration-300">Careers</a>
+                        <li><a href="#" class="footer-link text-sm transition-colors duration-300">Careers</a>
                         </li>
                     </ul>
                 </div>
@@ -1182,20 +1274,15 @@
                 <div>
                     <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-5">Services</h4>
                     <ul class="space-y-3">
-                        <li><a href="#"
-                                class="text-white/30 text-sm hover:text-gold transition-colors duration-300">Portfolio
+                        <li><a href="#" class="footer-link text-sm transition-colors duration-300">Portfolio
                                 Management</a></li>
-                        <li><a href="#"
-                                class="text-white/30 text-sm hover:text-gold transition-colors duration-300">Strategic
+                        <li><a href="#" class="footer-link text-sm transition-colors duration-300">Strategic
                                 Curation</a></li>
-                        <li><a href="#"
-                                class="text-white/30 text-sm hover:text-gold transition-colors duration-300">Investment
+                        <li><a href="#" class="footer-link text-sm transition-colors duration-300">Investment
                                 Advisory</a></li>
-                        <li><a href="#events"
-                                class="text-white/30 text-sm hover:text-gold transition-colors duration-300">Investment
+                        <li><a href="#events" class="footer-link text-sm transition-colors duration-300">Investment
                                 Summits</a></li>
-                        <li><a href="#"
-                                class="text-white/30 text-sm hover:text-gold transition-colors duration-300">Channel
+                        <li><a href="#" class="footer-link text-sm transition-colors duration-300">Channel
                                 Sales</a></li>
                     </ul>
                 </div>
@@ -1206,17 +1293,17 @@
                     <ul class="space-y-3">
                         <li class="flex items-start gap-2">
                             <i data-lucide="map-pin" class="w-4 h-4 text-gold/50 mt-0.5 flex-shrink-0"></i>
-                            <span class="text-white/30 text-sm">Hyderabad & Dubai — Global Headquarters</span>
+                            <span class="text-white/60 text-sm">Hyderabad & Dubai — Global Headquarters</span>
                         </li>
                         <li class="flex items-center gap-2">
                             <i data-lucide="phone" class="w-4 h-4 text-gold/50 flex-shrink-0"></i>
-                            <a href="tel:+917799007766"
-                                class="text-white/30 text-sm hover:text-gold transition-colors">+91 7799 007766</a>
+                            <a href="tel:+917799007766" class="footer-link text-sm transition-colors">+91 7799
+                                007766</a>
                         </li>
                         <li class="flex items-center gap-2">
                             <i data-lucide="mail" class="w-4 h-4 text-gold/50 flex-shrink-0"></i>
                             <a href="mailto:vrklehver@gmail.com"
-                                class="text-white/30 text-sm hover:text-gold transition-colors">vrklehver@gmail.com</a>
+                                class="footer-link text-sm transition-colors">vrklehver@gmail.com</a>
                         </li>
                     </ul>
                 </div>
@@ -1227,9 +1314,9 @@
         <div class="border-t border-white/5">
             <div
                 class="max-w-7xl mx-auto px-5 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
-                <p class="text-white/20 text-xs">© 2025 KLEHVER Realty Pvt. Ltd. All rights reserved.</p>
+                <p class="text-white/60 text-xs">© 2025 KLEHVER Realty Pvt. Ltd. All rights reserved.</p>
                 <div class="flex items-center gap-6">
-                    <p class="text-white/20 text-xs hover:text-gold transition-colors">RERA Reg: A02400004185</p>
+                    <p class="text-white/60 text-xs hover:text-gold transition-colors">RERA Reg: A02400004185</p>
                 </div>
             </div>
         </div>
@@ -1259,7 +1346,7 @@
 
     <!-- ========== BACK TO TOP ========== -->
     <button id="backToTop"
-        class="fixed bottom-6 left-6 z-40 w-12 h-12 rounded-full bg-charcoal border border-white/10 flex items-center justify-center text-white/40 hover:border-gold hover:text-gold transition-all duration-300 opacity-0 pointer-events-none"
+        class="fixed bottom-6 left-6 z-40 w-12 h-12 rounded-full bg-white border border-[#041c4f]/20 flex items-center justify-center text-[#041c4f] hover:border-gold hover:text-gold transition-all duration-300 opacity-0 pointer-events-none shadow-lg"
         aria-label="Back to top">
         <i data-lucide="arrow-up" class="w-5 h-5"></i>
     </button>
@@ -1369,24 +1456,42 @@
                 return;
             }
 
-            // Simulate submission
+            // Real submission via AJAX to PHP
             submitText.textContent = 'Sending...';
             submitIcon.classList.add('hidden');
             submitSpinner.classList.remove('hidden');
             submitBtn.disabled = true;
             submitBtn.style.opacity = '0.7';
 
-            setTimeout(() => {
-                submitText.textContent = 'Submit Inquiry';
-                submitIcon.classList.remove('hidden');
-                submitSpinner.classList.add('hidden');
-                submitBtn.disabled = false;
-                submitBtn.style.opacity = '1';
+            fetch('contact.php', {
+                method: 'POST',
+                body: formData
+            })
+                .then(async response => {
+                    const isJson = response.headers.get('content-type')?.includes('application/json');
+                    const data = isJson ? await response.json() : null;
 
-                contactForm.reset();
-                formSuccess.classList.remove('hidden');
-                lucide.createIcons();
-            }, 1800);
+                    if (response.ok) {
+                        contactForm.reset();
+                        formSuccess.classList.remove('hidden');
+                        formError.classList.add('hidden');
+                    } else {
+                        formError.classList.remove('hidden');
+                        formError.querySelector('p').textContent = (data && data.message) ? data.message : 'Server error.';
+                    }
+                })
+                .catch(error => {
+                    formError.classList.remove('hidden');
+                    formError.querySelector('p').textContent = 'Network error. Please try again or check your hosting.';
+                })
+                .finally(() => {
+                    submitText.textContent = 'Submit Inquiry';
+                    submitIcon.classList.remove('hidden');
+                    submitSpinner.classList.add('hidden');
+                    submitBtn.disabled = false;
+                    submitBtn.style.opacity = '1';
+                    lucide.createIcons();
+                });
         });
 
         // ===== BACK TO TOP =====
